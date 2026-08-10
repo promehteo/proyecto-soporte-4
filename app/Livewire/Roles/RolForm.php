@@ -26,12 +26,11 @@ class RolForm extends Component
         $this->validateOnly($propertyName);
     }
 
-    public function mount(?int $rol = null, RolListRepository $listRepository): void
+    public function mount(RolListRepository $listRepository, ?Rol $rol = null): void
     {
-        if ($rol) {
-            $rolModel = $listRepository->findOrFail($rol);
-            $this->authorize('update', $rolModel);
-            $this->form->setRol($rolModel);
+        if ($rol && $rol->exists) {
+            $this->authorize('update', $rol);
+            $this->form->setRol($rol);
         } else {
             $this->authorize('create', Rol::class);
         }

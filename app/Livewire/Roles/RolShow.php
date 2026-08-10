@@ -15,13 +15,12 @@ class RolShow extends Component
 
     public Rol $rol;
 
-    public function mount(int $rol, RolListRepository $listRepository): void
+    public function mount(RolListRepository $listRepository, Rol $rol): void
     {
-        $rolModel = $listRepository->findOrFailWithPermisos($rol);
+        $this->authorize('view', $rol);
         
-        $this->authorize('view', $rolModel);
-        
-        $this->rol = $rolModel;
+        $rol->load('permisos');
+        $this->rol = $rol;
     }
 
     public function render()

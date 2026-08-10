@@ -39,41 +39,46 @@ new class extends Component
 }; ?>
 
 <section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Update Password') }}
-        </h2>
-
-        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
-        </p>
-    </header>
-
-    <form wire:submit="updatePassword" class="mt-6 space-y-6">
+    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
         <div>
-            <x-input-label for="update_password_current_password" :value="__('Current Password')" />
-            <x-text-input wire:model="current_password" id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" />
-            <x-input-error :messages="$errors->get('current_password')" class="mt-2" />
+            <h3 class="text-lg font-medium text-slate-900 dark:text-slate-100 font-semibold">
+                {{ __('Actualizar Contraseña') }}
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                {{ __('Asegúrate de que tu cuenta esté usando una contraseña segura para proteger tus datos.') }}
+            </p>
+        </div>
+    </div>
+
+    <form wire:submit="updatePassword" class="space-y-6" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <x-input-label for="update_password_current_password" :value="__('Contraseña Actual')" />
+                <x-text-input wire:model="current_password" id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" />
+                <x-input-error :messages="$errors->get('current_password')" class="mt-2" />
+            </div>
+
+            <div>
+                <x-input-label for="update_password_password" :value="__('Nueva Contraseña')" />
+                <x-text-input wire:model="password" id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" />
+                <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            </div>
+
+            <div>
+                <x-input-label for="update_password_password_confirmation" :value="__('Confirmar Contraseña')" />
+                <x-text-input wire:model="password_confirmation" id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
+                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+            </div>
         </div>
 
-        <div>
-            <x-input-label for="update_password_password" :value="__('New Password')" />
-            <x-text-input wire:model="password" id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div>
-            <x-input-label for="update_password_password_confirmation" :value="__('Confirm Password')" />
-            <x-text-input wire:model="password_confirmation" id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
-
-            <x-action-message class="me-3" on="password-updated">
-                {{ __('Saved.') }}
+        <!-- Botones de Acción -->
+        <div class="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-3 items-center">
+            <x-action-message class="text-green-600 dark:text-green-400 font-semibold mr-2" on="password-updated">
+                {{ __('Guardado con éxito.') }}
             </x-action-message>
+            <x-primary-button class="w-full sm:w-auto justify-center">
+                {{ __('Guardar') }}
+            </x-primary-button>
         </div>
     </form>
 </section>

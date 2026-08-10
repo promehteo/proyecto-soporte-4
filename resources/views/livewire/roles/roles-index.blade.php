@@ -42,7 +42,7 @@
                     @endcan
                 </div>
 
-                <x-data-table :paginator="$roles" :headers="['ID', 'NOMBRE', 'CLAVE', 'PERMISOS ACTIVOS', 'ESTADO', 'ACCIONES']">
+                <x-data-table :paginator="$roles" :headers="['ID', 'NOMBRE', 'CLAVE', 'PERMISOS ACTIVOS', 'ESTADO', 'ACCIONES']" perPageProperty="perPage">
                     @forelse($roles as $r)
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900 dark:text-slate-100">#{{ $r->id_rol }}</td>

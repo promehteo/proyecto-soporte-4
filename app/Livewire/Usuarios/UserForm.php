@@ -27,12 +27,11 @@ class UserForm extends Component
         $this->validateOnly($propertyName);
     }
 
-    public function mount(?int $usuario = null, UserListRepository $listRepository): void
+    public function mount(UserListRepository $listRepository, ?User $usuario = null): void
     {
-        if ($usuario) {
-            $usuarioModel = $listRepository->findOrFail($usuario);
-            $this->authorize('update', $usuarioModel);
-            $this->form->setUser($usuarioModel);
+        if ($usuario && $usuario->exists) {
+            $this->authorize('update', $usuario);
+            $this->form->setUser($usuario);
         } else {
             $this->authorize('create', User::class);
         }

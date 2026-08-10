@@ -18,6 +18,7 @@ class UsuariosIndex extends Component
 
     public string $search = '';
     public string $status = '';
+    public int $perPage = 15;
 
     // Propiedades para modal de confirmación de inactivación
     public bool $confirmModal = false;
@@ -27,7 +28,16 @@ class UsuariosIndex extends Component
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
+        'perPage' => ['except' => 15],
     ];
+
+    /**
+     * Resetea la paginación al cambiar la cantidad por página.
+     */
+    public function updatingPerPage(): void
+    {
+        $this->resetPage();
+    }
 
     /**
      * Resetea la paginación al realizar una nueva búsqueda.
@@ -118,7 +128,7 @@ class UsuariosIndex extends Component
         $usuarios = $listRepository->paginate([
             'search' => $this->search,
             'status' => $this->status,
-        ]);
+        ], $this->perPage);
 
         return view('livewire.usuarios.usuarios-index', [
             'usuarios' => $usuarios,

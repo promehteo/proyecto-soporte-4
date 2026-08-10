@@ -84,7 +84,7 @@
                     @endif
                 </div>
 
-                <x-data-table :paginator="$bitacoras" :headers="['FECHA / HORA', 'USUARIO', 'ACCIÓN', 'ENTIDAD AFECTADA', 'IP / MÉTODO', 'ACCIONES']">
+                <x-data-table :paginator="$bitacoras" :headers="['FECHA / HORA', 'USUARIO', 'ACCIÓN', 'ENTIDAD AFECTADA', 'IP / MÉTODO', 'ACCIONES']" perPageProperty="perPage">
                     @forelse($bitacoras as $log)
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-xs font-medium text-slate-900 dark:text-slate-100">

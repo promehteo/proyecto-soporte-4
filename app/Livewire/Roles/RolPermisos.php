@@ -20,15 +20,13 @@ class RolPermisos extends Component
     public Rol $rol;
     public array $permisosSeleccionados = [];
 
-    public function mount(int $rol, RolListRepository $listRepository, RolFormRepository $formRepository): void
+    public function mount(RolListRepository $listRepository, RolFormRepository $formRepository, Rol $rol): void
     {
-        $rolModel = $listRepository->findOrFail($rol);
+        $this->authorize('assignPermissions', $rol);
         
-        $this->authorize('assignPermissions', $rolModel);
-        
-        $this->rol = $rolModel;
+        $this->rol = $rol;
 
-        $this->permisosSeleccionados = $formRepository->getAssignedPermisoIds($rolModel->id_rol);
+        $this->permisosSeleccionados = $formRepository->getAssignedPermisoIds($rol->id_rol);
     }
 
     /**

@@ -18,6 +18,7 @@ class RolesIndex extends Component
 
     public string $search = '';
     public string $status = '';
+    public int $perPage = 15;
 
     // Propiedades para modal de confirmación
     public bool $confirmModal = false;
@@ -27,7 +28,16 @@ class RolesIndex extends Component
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
+        'perPage' => ['except' => 15],
     ];
+
+    /**
+     * Resetea la paginación al cambiar la cantidad por página.
+     */
+    public function updatingPerPage(): void
+    {
+        $this->resetPage();
+    }
 
     public function updatingSearch(): void
     {
@@ -112,7 +122,7 @@ class RolesIndex extends Component
         $roles = $listRepository->paginate([
             'search' => $this->search,
             'status' => $this->status,
-        ]);
+        ], $this->perPage);
 
         return view('livewire.roles.roles-index', [
             'roles' => $roles,

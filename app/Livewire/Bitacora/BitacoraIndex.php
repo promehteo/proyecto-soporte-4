@@ -21,6 +21,7 @@ class BitacoraIndex extends Component
     public string $auditableTipo = '';
     public string $fechaDesde = '';
     public string $fechaHasta = '';
+    public int $perPage = 15;
 
     protected $queryString = [
         'search' => ['except' => ''],
@@ -29,7 +30,13 @@ class BitacoraIndex extends Component
         'auditableTipo' => ['except' => ''],
         'fechaDesde' => ['except' => ''],
         'fechaHasta' => ['except' => ''],
+        'perPage' => ['except' => 15],
     ];
+
+    public function updatingPerPage(): void
+    {
+        $this->resetPage();
+    }
 
     public function updatingSearch(): void
     {
@@ -75,7 +82,7 @@ class BitacoraIndex extends Component
             'auditable_tipo' => $this->auditableTipo,
             'fecha_desde' => $this->fechaDesde,
             'fecha_hasta' => $this->fechaHasta,
-        ]);
+        ], $this->perPage);
 
         $usuarios = $listRepository->getUsersForFilter();
         $acciones = $listRepository->getDistinctAcciones();

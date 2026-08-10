@@ -15,17 +15,11 @@ class BitacoraShow extends Component
 
     public Bitacora $bitacora;
 
-    public function mount(int $bitacora, BitacoraDetailRepository $detailRepository): void
+    public function mount(BitacoraDetailRepository $detailRepository, Bitacora $bitacora): void
     {
-        $bitacoraModel = $detailRepository->findDetailById($bitacora);
-        
-        if (!$bitacoraModel) {
-            abort(404);
-        }
+        $this->authorize('view', $bitacora);
 
-        $this->authorize('view', $bitacoraModel);
-
-        $this->bitacora = $bitacoraModel;
+        $this->bitacora = $detailRepository->findDetailById($bitacora->id_bitacora) ?? $bitacora;
     }
 
     public function render()

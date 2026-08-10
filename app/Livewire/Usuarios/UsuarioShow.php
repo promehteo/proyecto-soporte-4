@@ -15,13 +15,12 @@ class UsuarioShow extends Component
 
     public User $usuario;
 
-    public function mount(int $usuario, UserListRepository $listRepository): void
+    public function mount(UserListRepository $listRepository, User $usuario): void
     {
-        $usuarioModel = $listRepository->findOrFailWithRoles($usuario);
+        $this->authorize('view', $usuario);
         
-        $this->authorize('view', $usuarioModel);
-        
-        $this->usuario = $usuarioModel;
+        $usuario->load('roles');
+        $this->usuario = $usuario;
     }
 
     public function render()

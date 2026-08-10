@@ -18,14 +18,12 @@ class UsuarioRoles extends Component
     public User $usuario;
     public array $rolesSeleccionados = [];
 
-    public function mount(int $usuario, UserListRepository $listRepository, UserRolesRepository $rolesRepository): void
+    public function mount(UserListRepository $listRepository, UserRolesRepository $rolesRepository, User $usuario): void
     {
-        $usuarioModel = $listRepository->findOrFail($usuario);
+        $this->authorize('assignRoles', $usuario);
         
-        $this->authorize('assignRoles', $usuarioModel);
-        
-        $this->usuario = $usuarioModel;
-        $this->rolesSeleccionados = $rolesRepository->getAssignedRoleIds($usuarioModel->id_user);
+        $this->usuario = $usuario;
+        $this->rolesSeleccionados = $rolesRepository->getAssignedRoleIds($usuario->id_user);
     }
 
     /**
